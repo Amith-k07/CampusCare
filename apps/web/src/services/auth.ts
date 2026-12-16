@@ -1,0 +1,5 @@
+import { hasSupabaseConfig, supabase } from '../lib/supabase'
+export type StudentRegistration = { fullName: string; email: string; registerNumber: string; department: string; yearOfStudy: string; password: string }
+function requireClient() { if (!hasSupabaseConfig || !supabase) throw new Error('Authentication is not configured yet. Add the Supabase browser values to apps/web/.env.'); return supabase }
+export async function signIn(email: string, password: string) { const { error } = await requireClient().auth.signInWithPassword({ email, password }); if (error) throw error }
+export async function signUpStudent(registration: StudentRegistration) { const { error } = await requireClient().auth.signUp({ email: registration.email, password: registration.password, options: { data: { full_name: registration.fullName, register_number: registration.registerNumber, department: registration.department, year_of_study: registration.yearOfStudy, requested_role: 'student' } } }); if (error) throw error }

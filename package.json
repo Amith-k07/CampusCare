@@ -1,0 +1,24 @@
+{
+  "name": "campuscare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure and confidential student safety reporting platform by Team Veda.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@campuscare/web",
+    "dev:api": "npm run dev --workspace=@campuscare/api",
+    "build": "npm run build --workspace=@campuscare/web && npm run build --workspace=@campuscare/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}
